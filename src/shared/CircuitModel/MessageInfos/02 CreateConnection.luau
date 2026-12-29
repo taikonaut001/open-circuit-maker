@@ -27,14 +27,30 @@ return {
 	receiveToRenderer = function(renderer, message)
 		local a = renderer.folder[message.data.senderId].Position
 		local b = renderer.folder[message.data.receiverId].Position
-		
-		local connection = Instance.new("Part")
-		connection.Size = Vector3.new(0.5, 0.5, (a-b).Magnitude)
-		connection.CFrame = CFrame.lookAt((a+b)*0.5, b)
-		connection.Anchored = true
-		connection.CanCollide = false
-		connection.Name = message.data.entityId
-		connection.Parent = renderer.folder
+
+		local SenderAttachment = ""
+		local ReceiverAttachment = ""
+
+		if not renderer.folder[message.data.senderId]:FindFirstChild("Attachment") then
+			SenderAttachment = Instance.new("Attachment")
+			SenderAttachment.Parent = renderer.folder[message.data.senderId] 
+		else
+			SenderAttachment = renderer.folder[message.data.senderId]:FindFirstChild("Attachment")
+		end
+
+		if not renderer.folder[message.data.receiverId]:FindFirstChild("Attachment") then
+			ReceiverAttachment = Instance.new("Attachment")
+			ReceiverAttachment.Parent = renderer.folder[message.data.receiverId]
+		else
+			ReceiverAttachment = renderer.folder[message.data.receiverId]:FindFirstChild("Attachment")
+		end
+
+		local beam = Instance.new("Beam")
+		beam.Parent = renderer.folder[message.data.senderId]
+		beam.Attachment0 = SenderAttachment
+		beam.Attachment1 = ReceiverAttachment
+
+		--beam.TextureContent = "some roblox asset id"
 	end,
 	generateMessages = function(model)
 		local messages = {}
