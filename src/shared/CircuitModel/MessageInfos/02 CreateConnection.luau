@@ -25,8 +25,8 @@ return {
 		receiver.data.connections[#receiver.data.connections + 1] = entity
 	end,
 	receiveToRenderer = function(renderer, message)
-		local a = renderer.folder[message.data.senderId].Position
-		local b = renderer.folder[message.data.receiverId].Position
+	
+		if renderer.folder[message.data.senderId] == renderer.folder[message.data.receiverId] then return end
 
 		local SenderAttachment = ""
 		local ReceiverAttachment = ""
@@ -44,7 +44,7 @@ return {
 		else
 			ReceiverAttachment = renderer.folder[message.data.receiverId]:FindFirstChild("Attachment")
 		end
-
+		
 		local beam = Instance.new("Beam")
 		beam.Parent = renderer.folder[message.data.senderId]
 		beam.Attachment0 = SenderAttachment

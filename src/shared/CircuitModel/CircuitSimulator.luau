@@ -23,8 +23,10 @@ end
 local function collectBlockInputs(model, block)
 	local blockInputs = {}
 	for _, connection in ipairs(block.data.connections) do
-		if connection.data.receiver == block then
-			blockInputs[#blockInputs + 1] = connection.data.sender
+		if connection.data.receiver ~= connection.data.sender then 
+			if connection.data.receiver == block then
+				blockInputs[#blockInputs + 1] = connection.data.sender
+			end
 		end
 	end
 	return blockInputs
