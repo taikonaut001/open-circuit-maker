@@ -25,30 +25,22 @@ return {
 		receiver.data.connections[#receiver.data.connections + 1] = entity
 	end,
 	receiveToRenderer = function(renderer, message)
-	
-		if renderer.folder[message.data.senderId] == renderer.folder[message.data.receiverId] then return end
-
-		local SenderAttachment = ""
-		local ReceiverAttachment = ""
-
-		if not renderer.folder[message.data.senderId]:FindFirstChild("Attachment") then
-			SenderAttachment = Instance.new("Attachment")
-			SenderAttachment.Parent = renderer.folder[message.data.senderId] 
-		else
-			SenderAttachment = renderer.folder[message.data.senderId]:FindFirstChild("Attachment")
+		local senderAttachment = renderer.folder[message.data.senderId]:FindFirstChild("Attachment")
+		if senderAttachment == nil then
+			senderAttachment = Instance.new("Attachment")
+			receiverAttachment.Parent = renderer.folder[message.data.senderId] 
 		end
 
-		if not renderer.folder[message.data.receiverId]:FindFirstChild("Attachment") then
-			ReceiverAttachment = Instance.new("Attachment")
-			ReceiverAttachment.Parent = renderer.folder[message.data.receiverId]
-		else
-			ReceiverAttachment = renderer.folder[message.data.receiverId]:FindFirstChild("Attachment")
+		local receiverAttachment = renderer.folder[message.data.receiverId]:FindFirstChild("Attachment")
+		if receiverAttachment == nil then
+			receiverAttachment = Instance.new("Attachment")
+			receiverAttachment.Parent = renderer.folder[message.data.receiverId]
 		end
 		
 		local beam = Instance.new("Beam")
-		beam.Parent = renderer.folder[message.data.senderId]
 		beam.Attachment0 = SenderAttachment
 		beam.Attachment1 = ReceiverAttachment
+		beam.Parent = renderer.folder[message.data.senderId]
 
 		--beam.TextureContent = "some roblox asset id"
 	end,
