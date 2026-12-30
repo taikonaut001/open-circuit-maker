@@ -31,4 +31,16 @@ function InputUtility.bindToKeyPressed(key, callback)
 	end
 end
 
+function InputUtility.bindToInputbegan(key, callback)
+	local conneciton = game.UserInputService.InputBegan:Connect(function(input, gp)
+		if gp then return end
+		if input.UserInputType == key then
+			callback(input)
+		end
+	end)
+	return function()
+		connection:Disconnect()
+	end
+end
+
 return InputUtility

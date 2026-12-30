@@ -118,6 +118,21 @@ do -- TODO move toolbar to separate module
 			print("no active circuit model")
 		end
 	end)
+	InputUtility.bindToInputbegan(Enum.UserInputType.MouseButton3, function()
+		
+		local player = game.Players.LocalPlayer
+		local mouse = player:GetMouse()
+		local character = player.Character
+		if not character then return end
+		local raycast = workspace:Raycast(
+			workspace.CurrentCamera.CFrame.Position,
+			(mouse.Hit.Position - workspace.CurrentCamera.CFrame.Position).Unit * 1000
+		)
+		if raycast then
+			character:PivotTo(CFrame.new(raycast.Position + Vector3.new(0, 3, 0)))
+		end
+		
+	end)
 
 	local function characterAdded(character)
 		local root = character:WaitForChild("HumanoidRootPart")

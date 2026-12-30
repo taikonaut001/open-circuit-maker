@@ -25,16 +25,27 @@ return {
 		receiver.data.connections[#receiver.data.connections + 1] = entity
 	end,
 	receiveToRenderer = function(renderer, message)
-		local a = renderer.folder[message.data.senderId].Position
-		local b = renderer.folder[message.data.receiverId].Position
+		local senderAttachment = renderer.folder[message.data.senderId]:FindFirstChild("Attachment")
+		if senderAttachment == nil then
+			senderAttachment = Instance.new("Attachment")
+			senderAttachment.Parent = renderer.folder[message.data.senderId] 
+		end
+
+		local receiverAttachment = renderer.folder[message.data.receiverId]:FindFirstChild("Attachment")
+		if receiverAttachment == nil then
+			receiverAttachment = Instance.new("Attachment")
+			receiverAttachment.Parent = renderer.folder[message.data.receiverId]
+		end
 		
-		local connection = Instance.new("Part")
-		connection.Size = Vector3.new(0.5, 0.5, (a-b).Magnitude)
-		connection.CFrame = CFrame.lookAt((a+b)*0.5, b)
-		connection.Anchored = true
-		connection.CanCollide = false
-		connection.Name = message.data.entityId
-		connection.Parent = renderer.folder
+		local beam = Instance.new("Beam")
+		beam.Attachment0 = senderAttachment
+		beam.Attachment1 = receiverAttachment
+		beam.Parent = renderer.folder[message.data.senderId]
+		beam.FaceCamera = true
+		beam.TextureMode = "Static"
+		beam.TextureSpeed = "0"
+		beam.TextureContent = Content.fromUri("rbxassetid://77887261865234")
+
 	end,
 	generateMessages = function(model)
 		local messages = {}
