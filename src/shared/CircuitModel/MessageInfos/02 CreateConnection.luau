@@ -25,16 +25,16 @@ return {
 		receiver.data.connections[#receiver.data.connections + 1] = entity
 	end,
 	receiveToRenderer = function(renderer, message)
-		local senderAttachment = renderer.folder[message.data.senderId]:FindFirstChild("Attachment")
-		if senderAttachment == nil then
-			senderAttachment = Instance.new("Attachment")
-			receiverAttachment.Parent = renderer.folder[message.data.senderId] 
+		local SenderAttachment = renderer.folder[message.data.senderId]:FindFirstChild("Attachment")
+		if not SenderAttachment then
+			SenderAttachment = Instance.new("Attachment")
+			SenderAttachment.Parent = renderer.folder[message.data.senderId] 
 		end
 
-		local receiverAttachment = renderer.folder[message.data.receiverId]:FindFirstChild("Attachment")
-		if receiverAttachment == nil then
-			receiverAttachment = Instance.new("Attachment")
-			receiverAttachment.Parent = renderer.folder[message.data.receiverId]
+		local ReceiverAttachment = renderer.folder[message.data.receiverId]:FindFirstChild("Attachment")
+		if ReceiverAttachment == nil then
+			ReceiverAttachment = Instance.new("Attachment")
+			ReceiverAttachment.Parent = renderer.folder[message.data.receiverId]
 		end
 		
 		local beam = Instance.new("Beam")
