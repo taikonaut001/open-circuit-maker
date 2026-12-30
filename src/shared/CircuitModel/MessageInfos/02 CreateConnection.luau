@@ -44,7 +44,7 @@ return {
 		beam.FaceCamera = true
 		beam.TextureMode = "Static"
 		beam.TextureSpeed = "0"
-		beam.TextureContent = Content.fromUri("rbxassetid://153287167")
+		beam.TextureContent = Content.fromUri("rbxassetid://77887261865234")
 
 	end,
 	generateMessages = function(model)
