@@ -41,8 +41,11 @@ return {
 		beam.Attachment0 = senderAttachment
 		beam.Attachment1 = receiverAttachment
 		beam.Parent = renderer.folder[message.data.senderId]
+		beam.FaceCamera = true
+		beam.TextureMode = "Static"
+		beam.TextureSpeed = "0"
+		beam.TextureContent = Content.fromUri("rbxassetid://153287167")
 
-		--beam.TextureContent = "some roblox asset id"
 	end,
 	generateMessages = function(model)
 		local messages = {}
