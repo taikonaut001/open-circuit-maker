@@ -44,7 +44,6 @@ return {
 			senderAttachment.Parent = hitbox
 			senderAttachment.WorldPosition = sender.Position
 		end
-		beam.Attachment0 = senderAttachment
 
 		local receiverAttachment = receiver:FindFirstChild("Attachment")
 		if receiverAttachment == nil then
@@ -59,6 +58,7 @@ return {
 		beam.FaceCamera = true
 		beam.TextureMode = "Static"
 		beam.TextureSpeed = "0"
+		beam.Segments = 1
 		beam.TextureContent = Content.fromUri("rbxassetid://77887261865234")
 		beam.Parent = hitbox
 
