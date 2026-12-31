@@ -40,11 +40,19 @@ return {
 		local beam = Instance.new("Beam")
 		beam.Attachment0 = senderAttachment
 		beam.Attachment1 = receiverAttachment
-		beam.Parent = renderer.folder[message.data.senderId]
 		beam.FaceCamera = true
 		beam.TextureMode = "Static"
 		beam.TextureSpeed = "0"
 		beam.TextureContent = Content.fromUri("rbxassetid://77887261865234")
+		beam.Parent = renderer.folder[message.data.senderId]
+
+		local hitbox = Instance.new("Part")
+		hitbox.Transparency = 1
+		hitbox.Anchored = true
+		hitbox.Size = Vector3.new(0.75, 0.75, (senderAttachment.Parent.Position - receiverAttachment.Parent.Position).Magnitude)
+		hitbox.CFrame = CFrame.lookAt((senderAttachment.Parent.Position + receiverAttachment.Parent.Position)/2, receiverAttachment.Parent.Position)
+		hitbox.name = "hitbox"
+		hitbox.Parent = beam
 
 	end,
 	generateMessages = function(model)
