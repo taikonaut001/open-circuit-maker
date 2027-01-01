@@ -25,26 +25,43 @@ return {
 		receiver.data.connections[#receiver.data.connections + 1] = entity
 	end,
 	receiveToRenderer = function(renderer, message)
-		local senderAttachment = renderer.folder[message.data.senderId]:FindFirstChild("Attachment")
+		local sender = renderer.folder[message.data.senderId]
+		local receiver = renderer.folder[message.data.receiverId]
+
+		local hitbox = Instance.new("Part")
+		hitbox.Transparency = 1
+		hitbox.Anchored = true
+		hitbox.CanCollide = false
+		hitbox.CanTouch = false
+		hitbox.Size = Vector3.new(0.75, 0.75, (sender.Position - receiver.Position).Magnitude)
+		hitbox.CFrame = CFrame.lookAt((sender.Position + receiver.Position)/2, receiver.Position)
+		hitbox.Name = message.data.entityId
+		hitbox.Parent = renderer.folder
+
+		local senderAttachment = sender:FindFirstChild("Attachment")
 		if senderAttachment == nil then
 			senderAttachment = Instance.new("Attachment")
-			senderAttachment.Parent = renderer.folder[message.data.senderId] 
+			senderAttachment.Parent = hitbox
+			senderAttachment.WorldPosition = sender.Position
 		end
 
-		local receiverAttachment = renderer.folder[message.data.receiverId]:FindFirstChild("Attachment")
+		local receiverAttachment = receiver:FindFirstChild("Attachment")
 		if receiverAttachment == nil then
 			receiverAttachment = Instance.new("Attachment")
-			receiverAttachment.Parent = renderer.folder[message.data.receiverId]
+			receiverAttachment.Parent = hitbox
+			receiverAttachment.WorldPosition = receiver.Position
 		end
-		
+
 		local beam = Instance.new("Beam")
 		beam.Attachment0 = senderAttachment
 		beam.Attachment1 = receiverAttachment
-		beam.Parent = renderer.folder[message.data.senderId]
 		beam.FaceCamera = true
 		beam.TextureMode = "Static"
 		beam.TextureSpeed = "0"
+		beam.Segments = 1
 		beam.TextureContent = Content.fromUri("rbxassetid://77887261865234")
+		beam.Parent = hitbox
+
 
 	end,
 	generateMessages = function(model)

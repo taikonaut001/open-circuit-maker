@@ -43,7 +43,12 @@ function CircuitPlotServer.new(plotFolder)
 	end)
 	
 	plot.plotFolder.UnclaimButton.ClickDetector.MouseClick:Connect(function(player)
-		plot.resetOwner()
+		local children = game.ReplicatedStorage.Circuits:GetChildren()
+		for i = 1, #children do
+			if player.UserId == children[i].Owner.Value then 
+				plot.resetOwner()
+			end
+		end
 	end)
 
 	function plot.setOwnerLabel(name)
@@ -60,7 +65,8 @@ function CircuitPlotServer.new(plotFolder)
 	end
 	
 	function plot.setOwner(playerId)
-		plot.resetOwner()
+		if plot.circuitFolder  ~= nil then return end
+		if playerId == 0 then return end
 		plot.circuitFolder = createFolder(playerId, plot.plotFolder)
 		plot.circuitModel = CircuitModel.new(plot.circuitFolder)
 		
